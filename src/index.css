@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #25212a;
+    background-color: #f8f5f0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c96e54;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .atlas-surface {
+    background-color: #ffffff;
+    border: 1px solid rgba(48, 36, 61, 0.1);
+    box-shadow: 0 10px 35px -15px rgba(48, 36, 61, 0.08);
+  }
+
+  .atlas-panel-ivory {
+    background-color: #f2ece3;
+    border: 1px solid rgba(48, 36, 61, 0.09);
+  }
+
+  .atlas-contour-bg {
+    background-image: radial-gradient(
+        circle at 12% 18%,
+        rgba(220, 210, 232, 0.35) 0%,
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 88% 82%,
+        rgba(168, 182, 160, 0.22) 0%,
+        transparent 45%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

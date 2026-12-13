@@ -1,0 +1,95 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incomingOwnerMatches() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function existingOwnerMatches() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    // User profile metadata (never store passwords or sensitive secrets here)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['displayName', 'updatedAt', 'createdAt'])
+        && isNonEmptyString(request.resource.data.displayName, 60);
+      allow delete: if isOwner(userId);
+    }
+
+    // User privacy & AI consent preferences
+    match /userPreferences/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.aiConsentDefault is bool
+        && request.resource.data.saveCheckInsByDefault is bool
+        && isNonEmptyString(request.resource.data.displayName, 60)
+        && request.resource.data.preferredTone in ['gentle', 'concise', 'structured'];
+      allow delete: if isOwner(userId);
+    }
+
+    // Emotional check-ins
+    match /checkIns/{checkInId} {
+      allow read: if existingOwnerMatches();
+      allow create: if incomingOwnerMatches()
+        && request.resource.data.emotions is list
+        && request.resource.data.emotions.size() >= 1
+        && request.resource.data.emotions.size() <= 5
+        && request.resource.data.intensity is int
+        && request.resource.data.intensity >= 1
+        && request.resource.data.intensity <= 5;
+      allow update: if existingOwnerMatches()
+        && incomingOwnerMatches()
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if existingOwnerMatches();
+    }
+
+    // Private journal reflections
+    match /reflections/{reflectionId} {
+      allow read: if existingOwnerMatches();
+      allow create: if incomingOwnerMatches()
+        && isNonEmptyString(request.resource.data.title, 120)
+        && isNonEmptyString(request.resource.data.userEntry, 4000)
+        && request.resource.data.aiConsentGiven is bool
+        && request.resource.data.safetyTriggered is bool;
+      allow update: if existingOwnerMatches()
+        && incomingOwnerMatches()
+        && request.resource.data.userId == resource.data.userId
+        && isNonEmptyString(request.resource.data.title, 120)
+        && isNonEmptyString(request.resource.data.userEntry, 4000);
+      allow delete: if existingOwnerMatches();
+    }
+
+    // Saved / completed wellness activities
+    match /savedActivities/{recordId} {
+      allow read: if existingOwnerMatches();
+      allow create: if incomingOwnerMatches()
+        && isNonEmptyString(request.resource.data.activityId, 60)
+        && isNonEmptyString(request.resource.data.title, 120);
+      allow update: if existingOwnerMatches()
+        && incomingOwnerMatches()
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if existingOwnerMatches();
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
