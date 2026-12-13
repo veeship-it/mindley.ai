@@ -151,13 +151,13 @@ export const JournalPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="mx-auto max-w-6xl space-y-8 animate-fade-up">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
             My Journal
           </p>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-aubergine">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-charcoal">
             Your private archive of reflections
           </h1>
           <p className="text-sm sm:text-base text-ink-muted">
@@ -166,7 +166,7 @@ export const JournalPage: React.FC = () => {
         </div>
 
         <Link to="/reflection">
-          <Button variant="secondary">
+          <Button>
             <Feather className="h-4 w-4" aria-hidden="true" />
             <span>New Reflection</span>
           </Button>
@@ -181,11 +181,11 @@ export const JournalPage: React.FC = () => {
           <LoadingSkeleton lines={6} />
         </Card>
       ) : entries.length === 0 ? (
-        <Card tone="ivory" className="p-10 text-center space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-lilac-soft text-aubergine">
+        <Card tone="pale-rose" className="p-10 text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blush text-deep-pink">
             <BookOpen className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h2 className="font-editorial text-2xl font-medium text-aubergine">
+          <h2 className="font-editorial text-2xl font-medium text-charcoal">
             Your journal is ready whenever you are
           </h2>
           <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
@@ -193,16 +193,15 @@ export const JournalPage: React.FC = () => {
             thought or reflection privately.
           </p>
           <Link to="/reflection" className="inline-block pt-1">
-            <Button variant="secondary">Open Reflection Space</Button>
+            <Button>Open Reflection Space</Button>
           </Link>
         </Card>
       ) : (
         <>
-          {/* Search and Filter Controls */}
           <div className="grid gap-3 sm:grid-cols-12">
             <div className="sm:col-span-7 relative">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-mauve-dark"
                 aria-hidden="true"
               />
               <input
@@ -211,7 +210,7 @@ export const JournalPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by title, words, or next step..."
-                className="w-full rounded-full border border-aubergine/15 bg-white pl-10 pr-4 py-2.5 text-sm text-ink focus:border-terracotta focus:outline-none"
+                className="w-full rounded-full border border-charcoal/15 bg-white pl-10 pr-4 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:outline-none"
               />
             </div>
 
@@ -220,7 +219,7 @@ export const JournalPage: React.FC = () => {
                 aria-label="Filter journal by feeling"
                 value={emotionFilter}
                 onChange={(e) => setEmotionFilter(e.target.value as 'all' | EmotionId)}
-                className="w-full rounded-full border border-aubergine/15 bg-white px-4 py-2.5 text-sm text-ink focus:border-terracotta focus:outline-none"
+                className="w-full rounded-full border border-charcoal/15 bg-white px-4 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:outline-none"
               >
                 <option value="all">All feelings ({entries.length})</option>
                 {EMOTION_CATALOG.map((emo) => (
@@ -234,21 +233,20 @@ export const JournalPage: React.FC = () => {
 
           {filteredEntries.length === 0 ? (
             <Card tone="ivory" className="p-8 text-center space-y-2">
-              <p className="font-medium text-aubergine">No reflections match your filter</p>
+              <p className="font-medium text-charcoal">No reflections match your filter</p>
               <button
                 type="button"
                 onClick={() => {
                   setSearchQuery('');
                   setEmotionFilter('all');
                 }}
-                className="text-sm font-medium text-terracotta-dark underline"
+                className="text-sm font-semibold text-deep-pink underline"
               >
                 Clear search &amp; filter
               </button>
             </Card>
           ) : (
             <div className="grid gap-6 lg:grid-cols-12 items-start">
-              {/* Entry List */}
               <div className="lg:col-span-5 space-y-3">
                 {filteredEntries.map((item) => {
                   const isActive = selectedEntry?.id === item.id;
@@ -260,14 +258,14 @@ export const JournalPage: React.FC = () => {
                         setSelectedId(item.id);
                         setEditing(false);
                       }}
-                      className={`w-full rounded-atlas border p-4 text-left transition-all ${
+                      className={`w-full rounded-atlas border p-4 text-left transition-all duration-150 ${
                         isActive
-                          ? 'border-aubergine bg-aubergine text-ivory shadow-atlas-soft'
-                          : 'border-aubergine/10 bg-white text-ink hover:border-aubergine/30'
+                          ? 'border-deep-pink bg-berry text-ivory shadow-atlas'
+                          : 'border-charcoal/10 bg-white text-charcoal hover:border-deep-pink/35 hover:bg-pale-rose/40'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className={isActive ? 'text-lilac' : 'text-ink-muted'}>
+                        <span className={isActive ? 'text-blush' : 'text-ink-muted'}>
                           {new Date(item.createdAt).toLocaleDateString(undefined, {
                             month: 'short',
                             day: 'numeric',
@@ -277,10 +275,10 @@ export const JournalPage: React.FC = () => {
                         <div className="flex items-center gap-1.5">
                           {item.aiResponse && (
                             <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                 isActive
                                   ? 'bg-white/15 text-ivory'
-                                  : 'bg-lilac-soft text-aubergine'
+                                  : 'bg-blush text-berry'
                               }`}
                             >
                               <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
@@ -288,7 +286,7 @@ export const JournalPage: React.FC = () => {
                             </span>
                           )}
                           {item.isSample && (
-                            <span className="rounded-full bg-terracotta/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-terracotta-light">
+                            <span className="rounded-full bg-deep-pink/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-blush">
                               Sample
                             </span>
                           )}
@@ -299,7 +297,7 @@ export const JournalPage: React.FC = () => {
                       </h2>
                       <p
                         className={`mt-1 text-xs line-clamp-2 ${
-                          isActive ? 'text-ivory/80' : 'text-ink-muted'
+                          isActive ? 'text-ivory/85' : 'text-ink-muted'
                         }`}
                       >
                         {item.userEntry}
@@ -309,13 +307,12 @@ export const JournalPage: React.FC = () => {
                 })}
               </div>
 
-              {/* Detail / Edit Pane */}
               {selectedEntry && (
                 <Card className="lg:col-span-7 p-6 sm:p-8 space-y-6">
                   {editing ? (
                     <form onSubmit={handleSaveEdit} className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <h2 className="font-editorial text-2xl font-medium text-aubergine">
+                        <h2 className="font-editorial text-2xl font-medium text-charcoal">
                           Edit reflection
                         </h2>
                         <Button
@@ -340,7 +337,7 @@ export const JournalPage: React.FC = () => {
                           maxLength={120}
                           value={editTitle}
                           onChange={(e) => setEditTitle(e.target.value)}
-                          className="w-full rounded-xl border border-aubergine/20 px-3.5 py-2 text-sm text-ink focus:border-terracotta focus:outline-none"
+                          className="w-full rounded-xl border border-charcoal/20 px-3.5 py-2 text-sm text-charcoal focus:border-deep-pink focus:outline-none"
                         />
                       </div>
 
@@ -357,7 +354,7 @@ export const JournalPage: React.FC = () => {
                           maxLength={4000}
                           value={editEntry}
                           onChange={(e) => setEditEntry(e.target.value)}
-                          className="w-full rounded-xl border border-aubergine/20 px-3.5 py-2.5 text-sm leading-relaxed text-ink focus:border-terracotta focus:outline-none"
+                          className="w-full rounded-xl border border-charcoal/20 px-3.5 py-2.5 text-sm leading-relaxed text-charcoal focus:border-deep-pink focus:outline-none"
                         />
                       </div>
 
@@ -374,7 +371,7 @@ export const JournalPage: React.FC = () => {
                           maxLength={260}
                           value={editNextStep}
                           onChange={(e) => setEditNextStep(e.target.value)}
-                          className="w-full rounded-xl border border-aubergine/20 px-3.5 py-2 text-sm text-ink focus:border-terracotta focus:outline-none"
+                          className="w-full rounded-xl border border-charcoal/20 px-3.5 py-2 text-sm text-charcoal focus:border-deep-pink focus:outline-none"
                         />
                       </div>
 
@@ -393,7 +390,7 @@ export const JournalPage: React.FC = () => {
                     </form>
                   ) : (
                     <>
-                      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-aubergine/10 pb-4">
+                      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-charcoal/10 pb-4">
                         <div>
                           <p className="text-xs text-ink-muted">
                             {new Date(selectedEntry.createdAt).toLocaleString(undefined, {
@@ -401,14 +398,14 @@ export const JournalPage: React.FC = () => {
                               timeStyle: 'short',
                             })}
                           </p>
-                          <h2 className="mt-1 font-editorial text-2xl font-medium text-aubergine">
+                          <h2 className="mt-1 font-editorial text-2xl font-medium text-charcoal">
                             {selectedEntry.title}
                           </h2>
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {selectedEntry.emotions.map((emo) => (
                               <span
                                 key={emo}
-                                className="rounded-full bg-ivory-warm px-2.5 py-0.5 text-xs font-medium text-aubergine"
+                                className="rounded-full bg-pale-rose px-2.5 py-0.5 text-xs font-semibold text-berry"
                               >
                                 {EMOTION_MAP[emo]?.label ?? emo}
                               </span>
@@ -441,14 +438,14 @@ export const JournalPage: React.FC = () => {
                         <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                           Your words
                         </p>
-                        <p className="whitespace-pre-wrap text-sm sm:text-base leading-relaxed text-ink">
+                        <p className="whitespace-pre-wrap text-sm sm:text-base leading-relaxed text-charcoal">
                           {selectedEntry.userEntry}
                         </p>
                       </div>
 
                       {selectedEntry.followUpAnswer && (
                         <div className="rounded-xl bg-ivory-warm p-4 space-y-1">
-                          <p className="text-xs font-semibold text-aubergine">
+                          <p className="text-xs font-semibold text-berry">
                             {selectedEntry.followUpQuestion || 'Follow-up reflection'}
                           </p>
                           <p className="text-sm text-ink-muted">{selectedEntry.followUpAnswer}</p>
@@ -456,22 +453,22 @@ export const JournalPage: React.FC = () => {
                       )}
 
                       {selectedEntry.selectedNextStep && (
-                        <div className="rounded-xl bg-sage-soft/70 p-4 space-y-1">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+                        <div className="rounded-xl bg-pale-rose p-4 space-y-1 border border-deep-pink/15">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-deep-pink">
                             Chosen next step
                           </p>
-                          <p className="text-sm font-medium text-aubergine">
+                          <p className="text-sm font-medium text-charcoal">
                             {selectedEntry.selectedNextStep}
                           </p>
                         </div>
                       )}
 
                       {selectedEntry.aiResponse && (
-                        <div className="rounded-xl border border-lilac bg-lilac-soft/40 p-5 space-y-3 text-sm">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+                        <div className="rounded-xl border border-blush-deep bg-blush/35 p-5 space-y-3 text-sm">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-berry">
                             Saved AI Perspective
                           </p>
-                          <p className="font-medium text-aubergine">
+                          <p className="font-semibold text-charcoal">
                             {selectedEntry.aiResponse.acknowledgement}
                           </p>
                           <p className="text-ink-muted leading-relaxed">

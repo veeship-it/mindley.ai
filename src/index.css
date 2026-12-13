@@ -5,9 +5,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #25212a;
-    background-color: #f8f5f0;
+    color: #241a20;
+    background-color: #fffaf8;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   h1,
@@ -15,38 +19,82 @@
   h3,
   .font-editorial {
     font-family: 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.022em;
   }
 
   :focus-visible {
-    outline: 2px solid #c96e54;
+    outline: 2px solid #c2185b;
     outline-offset: 2px;
   }
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes breatheAura {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
 @layer utilities {
-  .atlas-surface {
-    background-color: #ffffff;
-    border: 1px solid rgba(48, 36, 61, 0.1);
-    box-shadow: 0 10px 35px -15px rgba(48, 36, 61, 0.08);
+  .animate-fade-up {
+    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .atlas-panel-ivory {
-    background-color: #f2ece3;
-    border: 1px solid rgba(48, 36, 61, 0.09);
+  .animate-float-slow {
+    animation: floatSlow 7s ease-in-out infinite;
+  }
+
+  .animate-breathe-aura {
+    animation: breatheAura 6s ease-in-out infinite;
+  }
+
+  .atlas-surface {
+    background-color: #ffffff;
+    border: 1px solid rgba(36, 26, 32, 0.09);
+    box-shadow: 0 12px 36px -18px rgba(36, 26, 32, 0.12);
   }
 
   .atlas-contour-bg {
-    background-image: radial-gradient(
-        circle at 12% 18%,
-        rgba(220, 210, 232, 0.35) 0%,
-        transparent 45%
-      ),
-      radial-gradient(
-        circle at 88% 82%,
-        rgba(168, 182, 160, 0.22) 0%,
-        transparent 45%
-      );
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(252, 228, 236, 0.78) 0%, transparent 42%),
+      radial-gradient(circle at 92% 20%, rgba(255, 243, 246, 0.95) 0%, transparent 44%),
+      radial-gradient(circle at 75% 86%, rgba(194, 24, 91, 0.05) 0%, transparent 40%);
+  }
+
+  .atlas-editorial-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(194, 24, 91, 0.35) 0%,
+      rgba(152, 125, 139, 0.2) 60%,
+      transparent 100%
+    );
   }
 }
 

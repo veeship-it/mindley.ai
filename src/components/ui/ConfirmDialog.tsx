@@ -45,23 +45,23 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-aubergine-dark/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/55 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
       aria-describedby="confirm-dialog-desc"
     >
-      <div className="w-full max-w-md rounded-atlas border border-aubergine/15 bg-white p-6 shadow-atlas">
+      <div className="animate-fade-up w-full max-w-md rounded-atlas border border-charcoal/15 bg-white p-6 shadow-atlas">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-                variant === 'danger' ? 'bg-red-50 text-red-700' : 'bg-lilac-soft text-aubergine'
+                variant === 'danger' ? 'bg-red-50 text-red-700' : 'bg-blush text-berry'
               }`}
             >
               <AlertTriangle className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h2 id="confirm-dialog-title" className="font-editorial text-xl font-medium text-aubergine">
+            <h2 id="confirm-dialog-title" className="font-editorial text-xl font-medium text-charcoal">
               {title}
             </h2>
           </div>
@@ -70,7 +70,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             onClick={onCancel}
             disabled={isProcessing}
             aria-label="Close confirmation dialog"
-            className="rounded-full p-1.5 text-ink-muted hover:bg-ivory-warm hover:text-aubergine"
+            className="rounded-full p-1.5 text-ink-muted hover:bg-pale-rose hover:text-berry"
           >
             <X className="h-4 w-4" />
           </button>

@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#30243D" />
+  <rect width="64" height="64" rx="16" fill="#8E174D" />
   <path
     d="M14 38C18 26 26 20 35 21C44 22 49 29 50 36C51 44 43 49 32 49C21 49 11 46 14 38Z"
-    stroke="#DCD2E8"
+    stroke="#FCE4EC"
     stroke-width="2"
-    stroke-opacity="0.7"
+    stroke-opacity="0.75"
   />
   <path
     d="M21 36C23 29 28 26 34 26.5C40 27 43 31.5 43.5 36C44 41 38.5 43.5 31.5 43.5C24.5 43.5 19.5 41.5 21 36Z"
-    stroke="#A8B6A0"
+    stroke="#E83E8C"
     stroke-width="1.8"
   />
-  <circle cx="34" cy="34" r="4.5" fill="#C96E54" />
-  <circle cx="44" cy="21" r="2.2" fill="#F8F5F0" />
+  <circle cx="34" cy="34" r="4.5" fill="#FFFAF8" />
+  <circle cx="44" cy="21" r="2.2" fill="#FCE4EC" />
 </svg>

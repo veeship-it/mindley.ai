@@ -7,12 +7,12 @@ import { StatusBanner } from '../../components/ui/StatusBanner';
 
 export const SafetyPage: React.FC = () => {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16 space-y-10">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16 space-y-10 animate-fade-up">
       <header className="space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
           Safety &amp; Responsible AI
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl font-medium text-aubergine">
+        <h1 className="font-editorial text-4xl sm:text-5xl font-medium text-charcoal">
           Supportive reflection has clear boundaries.
         </h1>
         <p className="text-lg leading-relaxed text-ink-muted">
@@ -27,17 +27,15 @@ export const SafetyPage: React.FC = () => {
         message="MINDELY AI is not an emergency or crisis service and cannot contact emergency responders. Please reach out right away to your local emergency number, a trusted person nearby, or a verified local helpline."
         action={
           <Link to="/support">
-            <Button variant="secondary" size="sm">
-              View Support Guidance
-            </Button>
+            <Button size="sm">View Support Guidance</Button>
           </Link>
         }
       />
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card className="space-y-3">
-          <div className="flex items-center gap-2.5 text-aubergine">
-            <AlertTriangle className="h-5 w-5 text-terracotta" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 text-charcoal">
+            <AlertTriangle className="h-5 w-5 text-deep-pink" aria-hidden="true" />
             <h2 className="font-editorial text-xl font-medium">What MINDELY AI does not do</h2>
           </div>
           <ul className="space-y-2 text-sm text-ink-muted leading-relaxed">
@@ -49,8 +47,8 @@ export const SafetyPage: React.FC = () => {
         </Card>
 
         <Card className="space-y-3">
-          <div className="flex items-center gap-2.5 text-aubergine">
-            <ShieldAlert className="h-5 w-5 text-aubergine" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 text-charcoal">
+            <ShieldAlert className="h-5 w-5 text-berry" aria-hidden="true" />
             <h2 className="font-editorial text-xl font-medium">How our safety safeguard works</h2>
           </div>
           <p className="text-sm text-ink-muted leading-relaxed">
@@ -65,19 +63,19 @@ export const SafetyPage: React.FC = () => {
         </Card>
       </div>
 
-      <Card tone="sage" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <Card tone="blush" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-aubergine">
+          <div className="flex items-center gap-2 text-berry">
             <HeartHandshake className="h-5 w-5" aria-hidden="true" />
             <h2 className="font-editorial text-xl font-medium">Need someone in your corner?</h2>
           </div>
-          <p className="text-sm text-ink">
+          <p className="text-sm text-charcoal/90">
             Visit our Support page for guidance on talking to a trusted person, finding qualified
             professionals, and locating verified local directories.
           </p>
         </div>
         <Link to="/support" className="shrink-0">
-          <Button>Open Support Guide</Button>
+          <Button variant="secondary">Open Support Guide</Button>
         </Link>
       </Card>
     </div>

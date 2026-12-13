@@ -37,12 +37,12 @@ const STEPS = [
 
 export const HowItWorksPage: React.FC = () => {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16 space-y-12">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16 space-y-12 animate-fade-up">
       <header className="max-w-3xl space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
           How MINDELY AI Works
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl font-medium text-aubergine">
+        <h1 className="font-editorial text-4xl sm:text-5xl font-medium text-charcoal">
           One coherent reflection journey — always under your control.
         </h1>
         <p className="text-lg leading-relaxed text-ink-muted">
@@ -55,14 +55,14 @@ export const HowItWorksPage: React.FC = () => {
         {STEPS.map((step) => {
           const Icon = step.icon;
           return (
-            <Card key={step.title} className="grid gap-6 md:grid-cols-12 items-start">
+            <Card key={step.title} className="grid gap-6 md:grid-cols-12 items-start hover:border-deep-pink/25 transition-colors">
               <div className="md:col-span-4 flex items-start gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lilac-soft text-aubergine">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blush text-berry">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="font-editorial text-xl font-medium text-aubergine">{step.title}</h2>
-                  <p className="text-xs font-medium text-terracotta-dark mt-0.5">{step.subtitle}</p>
+                  <h2 className="font-editorial text-xl font-medium text-charcoal">{step.title}</h2>
+                  <p className="text-xs font-semibold text-deep-pink mt-0.5">{step.subtitle}</p>
                 </div>
               </div>
               <p className="md:col-span-8 text-sm sm:text-base leading-relaxed text-ink-muted">
@@ -73,15 +73,15 @@ export const HowItWorksPage: React.FC = () => {
         })}
       </div>
 
-      <Card tone="ivory" className="grid gap-6 md:grid-cols-2 items-center">
+      <Card tone="pale-rose" className="grid gap-6 md:grid-cols-2 items-center">
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-aubergine">
-            <Lock className="h-4 w-4 text-sage-dark" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-berry">
+            <Lock className="h-4 w-4 text-deep-pink" aria-hidden="true" />
             <span className="text-xs font-semibold uppercase tracking-[0.14em]">
               Transparency Guarantee
             </span>
           </div>
-          <h3 className="font-editorial text-2xl font-medium text-aubergine">
+          <h3 className="font-editorial text-2xl font-medium text-charcoal">
             Zero hidden data sharing
           </h3>
           <p className="text-sm text-ink-muted leading-relaxed">

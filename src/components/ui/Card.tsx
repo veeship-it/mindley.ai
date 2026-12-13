@@ -1,6 +1,6 @@
 import React from 'react';
 
-type CardTone = 'white' | 'ivory' | 'aubergine' | 'lilac' | 'sage';
+type CardTone = 'white' | 'ivory' | 'pale-rose' | 'blush' | 'berry' | 'charcoal';
 
 interface CardProps {
   tone?: CardTone;
@@ -9,11 +9,12 @@ interface CardProps {
 }
 
 const TONE_CLASSES: Record<CardTone, string> = {
-  white: 'bg-white border border-aubergine/10 shadow-atlas-soft text-ink',
-  ivory: 'bg-ivory-warm border border-aubergine/10 text-ink',
-  aubergine: 'bg-aubergine border border-aubergine text-ivory shadow-atlas',
-  lilac: 'bg-lilac-soft/75 border border-lilac text-ink',
-  sage: 'bg-sage-soft/75 border border-sage/50 text-ink',
+  white: 'bg-white border border-charcoal/10 shadow-atlas-soft text-charcoal',
+  ivory: 'bg-ivory-warm border border-charcoal/10 text-charcoal',
+  'pale-rose': 'bg-pale-rose border border-deep-pink/15 text-charcoal',
+  blush: 'bg-blush/75 border border-deep-pink/20 text-charcoal',
+  berry: 'bg-berry border border-berry text-ivory shadow-atlas',
+  charcoal: 'bg-charcoal border border-charcoal text-ivory shadow-atlas',
 };
 
 export const Card: React.FC<CardProps> = ({
@@ -22,7 +23,7 @@ export const Card: React.FC<CardProps> = ({
   children,
 }) => {
   return (
-    <div className={`rounded-atlas p-6 ${TONE_CLASSES[tone]} ${className}`}>
+    <div className={`rounded-atlas p-6 transition-colors duration-200 ${TONE_CLASSES[tone]} ${className}`}>
       {children}
     </div>
   );

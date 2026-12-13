@@ -5,12 +5,12 @@ import { Card } from '../components/ui/Card';
 
 export const NotFoundPage: React.FC = () => {
   return (
-    <div className="mx-auto max-w-xl px-4 py-20 text-center">
+    <div className="mx-auto max-w-xl px-4 py-20 text-center animate-fade-up">
       <Card className="p-8 space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
           Off the Map
         </p>
-        <h1 className="font-editorial text-3xl font-medium text-aubergine">
+        <h1 className="font-editorial text-3xl font-medium text-charcoal">
           We couldn’t find that page
         </h1>
         <p className="text-sm text-ink-muted">

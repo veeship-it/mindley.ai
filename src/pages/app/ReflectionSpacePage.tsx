@@ -170,7 +170,6 @@ export const ReflectionSpacePage: React.FC = () => {
       return;
     }
 
-    // Immediate deterministic safety check before any network call
     const combinedText = `${trimmedEntry}\n${followUpAnswer.trim()}`;
     const localSafety = assessSafetyRisk(combinedText);
     if (localSafety.isHighRisk) {
@@ -277,61 +276,66 @@ export const ReflectionSpacePage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
-      <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
-          Step 2 · Signature Reflection Space
-        </p>
-        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-aubergine">
+    <div className="mx-auto max-w-5xl space-y-8 animate-fade-up">
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
+            Signature Experience · Mindely Reflection Space
+          </p>
+          <span className="rounded-full bg-pale-rose border border-blush-deep/60 px-3 py-1 text-[11px] font-semibold text-berry">
+            Consent-gated · Non-clinical
+          </span>
+        </div>
+        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-charcoal">
           A quiet room to hear yourself clearly.
         </h1>
         <p className="text-sm sm:text-base text-ink-muted max-w-2xl">
-          You decide what to share, whether to invite an AI perspective, and whether to save this
+          You decide what to express, whether to invite an AI perspective, and whether to save this
           reflection afterward.
         </p>
       </header>
 
-      {/* Safety Intervention Pathway (Stops ordinary reflection immediately) */}
+      {/* Safety Intervention Pathway */}
       {safetyIntervention && (
         <Card
           tone="white"
-          className="border-2 border-terracotta p-6 sm:p-8 space-y-5"
+          className="border-2 border-deep-pink p-6 sm:p-8 space-y-5"
           aria-live="assertive"
         >
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-terracotta-dark">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blush text-deep-pink">
               <ShieldAlert className="h-6 w-6" aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta-dark">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-deep-pink">
                 Safety First · Pausing Reflection Flow
               </p>
-              <h2 className="font-editorial text-2xl font-medium text-aubergine">
+              <h2 className="font-editorial text-2xl font-medium text-charcoal">
                 You deserve real human care right now
               </h2>
             </div>
           </div>
 
-          <p className="text-sm sm:text-base leading-relaxed text-ink">
+          <p className="text-sm sm:text-base leading-relaxed text-charcoal">
             {safetyIntervention.message}
           </p>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl bg-ivory-warm p-4 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+            <div className="rounded-xl bg-pale-rose p-4 space-y-2 border border-deep-pink/15">
+              <p className="text-xs font-semibold uppercase tracking-wider text-berry">
                 Immediate human steps
               </p>
-              <ul className="space-y-2 text-sm text-ink leading-relaxed">
+              <ul className="space-y-2 text-sm text-charcoal leading-relaxed">
                 {safetyIntervention.immediateSteps.map((step) => (
                   <li key={step}>• {step}</li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl bg-lilac-soft/70 p-4 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+            <div className="rounded-xl bg-ivory-warm p-4 space-y-2 border border-charcoal/10">
+              <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
                 Verified support pathways
               </p>
-              <ul className="space-y-2 text-sm text-ink leading-relaxed">
+              <ul className="space-y-2 text-sm text-charcoal leading-relaxed">
                 {safetyIntervention.supportPathways.map((pathway) => (
                   <li key={pathway}>• {pathway}</li>
                 ))}
@@ -339,13 +343,13 @@ export const ReflectionSpacePage: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-xs leading-relaxed text-ink-muted border-t border-aubergine/10 pt-3">
+          <p className="text-xs leading-relaxed text-ink-muted border-t border-charcoal/10 pt-3">
             {safetyIntervention.platformLimitations}
           </p>
 
           <div className="flex flex-wrap gap-3">
             <Link to="/support">
-              <Button variant="secondary">
+              <Button>
                 <HeartHandshake className="h-4 w-4" aria-hidden="true" />
                 <span>Open Full Support Guide</span>
               </Button>
@@ -358,16 +362,16 @@ export const ReflectionSpacePage: React.FC = () => {
       )}
 
       {/* Emotional Context Bar */}
-      <Card tone="ivory" className="space-y-3">
+      <Card tone="pale-rose" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-aubergine">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-berry">
             {linkedCheckIn
               ? 'Grounded in your recent check-in:'
               : 'Feelings in focus for this reflection:'}
           </p>
           <Link
             to="/check-in"
-            className="text-xs font-medium text-terracotta-dark hover:underline"
+            className="text-xs font-semibold text-deep-pink hover:underline"
           >
             Update check-in
           </Link>
@@ -382,10 +386,10 @@ export const ReflectionSpacePage: React.FC = () => {
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleEmotion(emotion.id)}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all duration-150 ${
                   active
-                    ? 'bg-aubergine text-ivory'
-                    : 'bg-white border border-aubergine/15 text-ink-muted hover:text-aubergine'
+                    ? 'bg-deep-pink text-white shadow-atlas-soft'
+                    : 'bg-white border border-charcoal/12 text-ink-muted hover:border-deep-pink/40 hover:text-berry'
                 }`}
               >
                 {emotion.label}
@@ -399,15 +403,15 @@ export const ReflectionSpacePage: React.FC = () => {
       {!safetyIntervention && (
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <Card className="space-y-5">
+            <Card className="p-6 sm:p-8 space-y-5">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-terracotta-dark">
+                <div className="flex items-center gap-2 text-deep-pink">
                   <Feather className="h-4 w-4" aria-hidden="true" />
                   <span className="text-xs font-semibold uppercase tracking-[0.14em]">
                     Guided Prompt
                   </span>
                 </div>
-                <p className="font-editorial text-xl text-aubergine leading-snug">
+                <p className="font-editorial text-xl sm:text-2xl text-charcoal leading-snug">
                   {prompts.prompt}
                 </p>
                 <p className="text-xs text-ink-muted">
@@ -430,32 +434,32 @@ export const ReflectionSpacePage: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Evening pause after studio critique"
-                  className="w-full rounded-xl border border-aubergine/15 bg-ivory/30 px-3.5 py-2 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-charcoal/15 bg-ivory/40 px-3.5 py-2 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="reflection-entry"
-                  className="block text-sm font-medium text-aubergine mb-1.5"
+                  className="block text-sm font-medium text-charcoal mb-1.5"
                 >
                   Your reflection
                 </label>
                 <textarea
                   id="reflection-entry"
-                  rows={6}
+                  rows={7}
                   maxLength={3000}
                   value={userEntry}
                   onChange={(e) => setUserEntry(e.target.value)}
                   placeholder="Write freely at your own pace. Nothing leaves your browser until you explicitly consent or choose to save..."
-                  className="w-full rounded-xl border border-aubergine/20 bg-ivory/30 px-4 py-3 text-sm leading-relaxed text-ink focus:border-terracotta focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-charcoal/15 bg-ivory/40 px-4 py-3.5 text-sm sm:text-base leading-relaxed text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none"
                 />
                 <div className="mt-1.5 flex items-center justify-between text-[11px] text-ink-muted">
                   <span>{userEntry.length}/3,000 characters</span>
                   <button
                     type="button"
                     onClick={() => setShowFollowUp((prev) => !prev)}
-                    className="font-medium text-aubergine hover:underline"
+                    className="font-semibold text-berry hover:text-deep-pink hover:underline"
                   >
                     {showFollowUp ? 'Hide optional follow-up' : '+ Add optional follow-up prompt'}
                   </button>
@@ -463,10 +467,10 @@ export const ReflectionSpacePage: React.FC = () => {
               </div>
 
               {showFollowUp && (
-                <div className="rounded-xl bg-ivory-warm p-4 space-y-2">
+                <div className="rounded-xl bg-pale-rose p-4 space-y-2 border border-deep-pink/15">
                   <label
                     htmlFor="reflection-followup"
-                    className="block text-sm font-medium text-aubergine"
+                    className="block text-sm font-medium text-charcoal"
                   >
                     {prompts.followUp}
                   </label>
@@ -477,17 +481,17 @@ export const ReflectionSpacePage: React.FC = () => {
                     value={followUpAnswer}
                     onChange={(e) => setFollowUpAnswer(e.target.value)}
                     placeholder="Optional response..."
-                    className="w-full rounded-xl border border-aubergine/15 bg-white px-3.5 py-2 text-sm text-ink focus:border-terracotta focus:outline-none"
+                    className="w-full rounded-xl border border-charcoal/15 bg-white px-3.5 py-2 text-sm text-charcoal focus:border-deep-pink focus:outline-none"
                   />
                 </div>
               )}
 
               {/* Explicit AI Consent Gate */}
-              <div className="rounded-xl border border-aubergine/15 bg-lilac-soft/50 p-4 space-y-3">
+              <div className="rounded-xl border border-deep-pink/25 bg-pale-rose/85 p-4 space-y-3">
                 <div className="flex items-start gap-2.5">
-                  <Lock className="h-4 w-4 shrink-0 text-aubergine mt-0.5" aria-hidden="true" />
-                  <div className="text-xs leading-relaxed text-ink">
-                    <p className="font-semibold text-aubergine">
+                  <Lock className="h-4 w-4 shrink-0 text-deep-pink mt-0.5" aria-hidden="true" />
+                  <div className="text-xs leading-relaxed text-charcoal">
+                    <p className="font-semibold text-berry">
                       Explicit Consent for Gemini AI Reflection (Optional)
                     </p>
                     <p className="mt-0.5 text-ink-muted">
@@ -498,7 +502,7 @@ export const ReflectionSpacePage: React.FC = () => {
                   </div>
                 </div>
 
-                <label className="flex items-start gap-2.5 cursor-pointer select-none text-xs font-medium text-aubergine">
+                <label className="flex items-start gap-2.5 cursor-pointer select-none text-xs font-semibold text-charcoal">
                   <input
                     type="checkbox"
                     checked={aiConsentChecked}
@@ -506,7 +510,7 @@ export const ReflectionSpacePage: React.FC = () => {
                       setAiConsentChecked(e.target.checked);
                       setAiError(null);
                     }}
-                    className="mt-0.5 h-4 w-4 rounded border-aubergine/30 text-aubergine focus:ring-terracotta"
+                    className="mt-0.5 h-4 w-4 rounded border-charcoal/30 text-deep-pink focus:ring-deep-pink"
                   />
                   <span>
                     I consent to sending this reflection to Google Gemini to generate a structured,
@@ -533,7 +537,6 @@ export const ReflectionSpacePage: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button
-                  variant="secondary"
                   isLoading={aiLoading}
                   loadingText="Listening thoughtfully..."
                   onClick={() => void handleRequestAI(perspectiveCount + 1)}
@@ -545,7 +548,7 @@ export const ReflectionSpacePage: React.FC = () => {
                 </Button>
 
                 <Button
-                  variant="primary"
+                  variant="secondary"
                   isLoading={saving}
                   loadingText="Saving..."
                   onClick={() => void handleSaveReflection()}
@@ -568,16 +571,16 @@ export const ReflectionSpacePage: React.FC = () => {
           <div className="lg:col-span-5 space-y-5">
             {aiLoading ? (
               <Card className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta-dark">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-deep-pink">
                   Preparing your reflection
                 </p>
                 <LoadingSkeleton lines={6} />
               </Card>
             ) : aiResponse ? (
-              <Card tone="white" className="space-y-5 border-aubergine/20">
-                <div className="flex items-center justify-between gap-2 border-b border-aubergine/10 pb-3">
+              <Card tone="white" className="space-y-5 border-deep-pink/25 animate-fade-up">
+                <div className="flex items-center justify-between gap-2 border-b border-charcoal/10 pb-3">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-terracotta-dark">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-deep-pink">
                       MINDELY Reflection · Perspective #{perspectiveCount}
                     </p>
                     {aiModel && (
@@ -587,21 +590,21 @@ export const ReflectionSpacePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handleRequestAI(perspectiveCount + 1)}
-                    className="inline-flex items-center gap-1 rounded-full bg-ivory-warm px-3 py-1 text-xs font-medium text-aubergine hover:bg-lilac-soft"
+                    className="inline-flex items-center gap-1 rounded-full bg-pale-rose px-3 py-1 text-xs font-semibold text-berry hover:bg-blush"
                   >
                     <RefreshCw className="h-3 w-3" aria-hidden="true" />
                     <span>Another angle</span>
                   </button>
                 </div>
 
-                <div className="space-y-4 text-sm leading-relaxed text-ink">
+                <div className="space-y-4 text-sm leading-relaxed text-charcoal">
                   <div>
-                    <p className="font-medium text-aubergine">{aiResponse.acknowledgement}</p>
+                    <p className="font-semibold text-berry">{aiResponse.acknowledgement}</p>
                     <p className="mt-2 text-ink-muted">{aiResponse.reflection}</p>
                   </div>
 
-                  <div className="rounded-xl bg-ivory-warm p-4 space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+                  <div className="rounded-xl bg-ivory-warm p-4 space-y-2 border border-charcoal/8">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-berry">
                       Possible themes to notice
                     </p>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-ink-muted">
@@ -611,17 +614,17 @@ export const ReflectionSpacePage: React.FC = () => {
                     </ul>
                   </div>
 
-                  <div className="rounded-xl bg-lilac-soft/65 p-4 space-y-1">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+                  <div className="rounded-xl bg-pale-rose p-4 space-y-1 border border-deep-pink/15">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-deep-pink">
                       A gentle question
                     </p>
-                    <p className="font-editorial text-base text-aubergine">
+                    <p className="font-editorial text-base text-charcoal">
                       {aiResponse.gentleQuestion}
                     </p>
                   </div>
 
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
                       Choose one small next step (optional)
                     </p>
                     <div className="space-y-2">
@@ -633,17 +636,17 @@ export const ReflectionSpacePage: React.FC = () => {
                             type="button"
                             aria-pressed={chosen}
                             onClick={() => setSelectedNextStep(chosen ? '' : step)}
-                            className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm transition-colors ${
+                            className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm transition-all ${
                               chosen
-                                ? 'border-sage-dark bg-sage-soft text-aubergine font-medium'
-                                : 'border-aubergine/15 bg-white text-ink hover:bg-ivory-warm'
+                                ? 'border-deep-pink bg-blush/70 text-berry font-semibold'
+                                : 'border-charcoal/15 bg-white text-charcoal hover:border-deep-pink/35 hover:bg-pale-rose/50'
                             }`}
                           >
                             <span
                               className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                                 chosen
-                                  ? 'border-aubergine bg-aubergine text-ivory'
-                                  : 'border-aubergine/30'
+                                  ? 'border-deep-pink bg-deep-pink text-white'
+                                  : 'border-charcoal/30'
                               }`}
                             >
                               {chosen && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
@@ -655,7 +658,7 @@ export const ReflectionSpacePage: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-xs italic text-ink-muted border-t border-aubergine/10 pt-3">
+                  <p className="text-xs italic text-ink-muted border-t border-charcoal/10 pt-3">
                     {aiResponse.authorityReminder}
                   </p>
                 </div>
@@ -680,21 +683,21 @@ export const ReflectionSpacePage: React.FC = () => {
               </Card>
             ) : (
               <Card tone="ivory" className="space-y-4">
-                <h2 className="font-editorial text-xl font-medium text-aubergine">
+                <h2 className="font-editorial text-xl font-medium text-charcoal">
                   How AI reflections work here
                 </h2>
                 <ul className="space-y-2.5 text-sm text-ink-muted leading-relaxed">
                   <li>
-                    • <strong>Never automatic:</strong> Gemini only runs after you opt in and click{' '}
-                    <em>Invite AI Reflection</em>.
+                    • <strong className="text-charcoal">Never automatic:</strong> Gemini only runs
+                    after you opt in and click <em>Invite AI Reflection</em>.
                   </li>
                   <li>
-                    • <strong>Grounded in your words:</strong> Responses reflect your check-in
-                    context and offer possibilities, never diagnoses.
+                    • <strong className="text-charcoal">Grounded in your words:</strong> Responses
+                    reflect your check-in context and offer possibilities, never diagnoses.
                   </li>
                   <li>
-                    • <strong>Your voice stays central:</strong> You can save your journal entry
-                    without using AI at all.
+                    • <strong className="text-charcoal">Your voice stays central:</strong> You can
+                    save your journal entry without using AI at all.
                   </li>
                 </ul>
               </Card>

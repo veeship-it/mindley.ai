@@ -13,16 +13,16 @@ interface StatusBannerProps {
 
 const STYLES: Record<BannerKind, { wrapper: string; icon: React.ReactNode }> = {
   info: {
-    wrapper: 'bg-lilac-soft/75 border-lilac text-aubergine',
-    icon: <Info className="h-5 w-5 shrink-0 text-aubergine" aria-hidden="true" />,
+    wrapper: 'bg-pale-rose border-blush-deep text-charcoal',
+    icon: <Info className="h-5 w-5 shrink-0 text-berry" aria-hidden="true" />,
   },
   success: {
-    wrapper: 'bg-sage-soft/80 border-sage text-aubergine',
-    icon: <CheckCircle2 className="h-5 w-5 shrink-0 text-sage-dark" aria-hidden="true" />,
+    wrapper: 'bg-blush/65 border-deep-pink/25 text-charcoal',
+    icon: <CheckCircle2 className="h-5 w-5 shrink-0 text-deep-pink" aria-hidden="true" />,
   },
   warning: {
-    wrapper: 'bg-terracotta/10 border-terracotta/35 text-aubergine',
-    icon: <ShieldAlert className="h-5 w-5 shrink-0 text-terracotta-dark" aria-hidden="true" />,
+    wrapper: 'bg-pale-rose border-deep-pink/40 text-charcoal',
+    icon: <ShieldAlert className="h-5 w-5 shrink-0 text-deep-pink" aria-hidden="true" />,
   },
   error: {
     wrapper: 'bg-red-50 border-red-200 text-red-900',
@@ -48,7 +48,7 @@ export const StatusBanner: React.FC<StatusBannerProps> = ({
       <div className="flex items-start gap-3">
         <div className="mt-0.5">{style.icon}</div>
         <div>
-          {title && <p className="font-semibold">{title}</p>}
+          {title && <p className="font-semibold text-charcoal">{title}</p>}
           <p className="leading-relaxed opacity-90">{message}</p>
         </div>
       </div>

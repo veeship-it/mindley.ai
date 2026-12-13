@@ -140,12 +140,12 @@ export const ActivitiesPage: React.FC = () => {
   const currentPhase = BREATH_PHASES[breathState.phaseIdx] ?? BREATH_PHASES[0];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="mx-auto max-w-6xl space-y-8 animate-fade-up">
       <header className="space-y-2 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
           Wellness Activities
         </p>
-        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-aubergine">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-charcoal">
           Practical, gentle resets for everyday moments
         </h1>
         <p className="text-sm sm:text-base text-ink-muted">
@@ -162,10 +162,10 @@ export const ActivitiesPage: React.FC = () => {
             type="button"
             aria-pressed={categoryFilter === cat.id}
             onClick={() => setCategoryFilter(cat.id)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
               categoryFilter === cat.id
-                ? 'bg-aubergine text-ivory'
-                : 'bg-white border border-aubergine/15 text-ink-muted hover:text-aubergine'
+                ? 'bg-deep-pink text-white shadow-atlas-soft'
+                : 'bg-white border border-charcoal/15 text-ink-muted hover:border-deep-pink/40 hover:text-berry'
             }`}
           >
             {cat.label}
@@ -183,23 +183,23 @@ export const ActivitiesPage: React.FC = () => {
                 key={activity.id}
                 type="button"
                 onClick={() => selectActivity(activity)}
-                className={`w-full rounded-atlas border p-4 text-left transition-all ${
+                className={`w-full rounded-atlas border p-4 text-left transition-all duration-200 ${
                   active
-                    ? 'border-aubergine bg-aubergine text-ivory shadow-atlas-soft'
-                    : 'border-aubergine/10 bg-white text-ink hover:border-aubergine/30'
+                    ? 'border-deep-pink bg-berry text-ivory shadow-atlas'
+                    : 'border-charcoal/10 bg-white text-charcoal hover:border-deep-pink/35 hover:bg-pale-rose/40'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span
                     className={`font-semibold uppercase tracking-wider ${
-                      active ? 'text-lilac' : 'text-terracotta-dark'
+                      active ? 'text-blush' : 'text-deep-pink'
                     }`}
                   >
                     {activity.categoryLabel}
                   </span>
                   <span
                     className={`inline-flex items-center gap-1 ${
-                      active ? 'text-lilac/85' : 'text-ink-muted'
+                      active ? 'text-blush/90' : 'text-ink-muted'
                     }`}
                   >
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -222,18 +222,18 @@ export const ActivitiesPage: React.FC = () => {
         {/* Active Interactive Practice Workspace */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 sm:p-8 space-y-6">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-aubergine/10 pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-charcoal/10 pb-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta-dark">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-deep-pink">
                   {selectedActivity.categoryLabel} · {selectedActivity.durationMinutes} min
                 </span>
-                <h2 className="mt-1 font-editorial text-2xl sm:text-3xl font-medium text-aubergine">
+                <h2 className="mt-1 font-editorial text-2xl sm:text-3xl font-medium text-charcoal">
                   {selectedActivity.title}
                 </h2>
               </div>
               {completedNow && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-aubergine">
-                  <CheckCircle2 className="h-4 w-4 text-sage-dark" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-blush px-3 py-1 text-xs font-semibold text-berry">
+                  <CheckCircle2 className="h-4 w-4 text-deep-pink" aria-hidden="true" />
                   Completed
                 </span>
               )}
@@ -243,22 +243,25 @@ export const ActivitiesPage: React.FC = () => {
 
             {/* Interactive Breathing Pacer */}
             {selectedActivity.interactiveType === 'breathing-pacer' && (
-              <div className="rounded-atlas bg-ivory-warm p-6 text-center space-y-4">
-                <div className="mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-4 border-terracotta/50 bg-white shadow-atlas-soft">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-terracotta-dark">
+              <div className="rounded-atlas bg-pale-rose p-6 text-center space-y-4 border border-deep-pink/15">
+                <div
+                  className={`mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-4 border-deep-pink/45 bg-white shadow-atlas-soft ${
+                    breathingActive ? 'animate-breathe-aura' : ''
+                  }`}
+                >
+                  <span className="text-xs font-semibold uppercase tracking-wider text-deep-pink">
                     {currentPhase.label}
                   </span>
-                  <span className="mt-1 font-editorial text-4xl font-medium text-aubergine">
+                  <span className="mt-1 font-editorial text-4xl font-medium text-charcoal">
                     {breathState.secondsLeft}s
                   </span>
                 </div>
                 <p className="text-xs text-ink-muted">
-                  Completed cycles: <strong>{breathState.completedCycles}</strong>
+                  Completed cycles: <strong className="text-berry">{breathState.completedCycles}</strong>
                 </p>
                 <div className="flex justify-center gap-3">
                   <Button
                     size="sm"
-                    variant="secondary"
                     onClick={() => setBreathingActive((prev) => !prev)}
                   >
                     {breathingActive ? (
@@ -294,7 +297,7 @@ export const ActivitiesPage: React.FC = () => {
 
             {/* Step-by-step interactive checklist */}
             <div className="space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-aubergine">
+              <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
                 Guided steps (tap each as you move through)
               </p>
               {selectedActivity.instructions.map((step, idx) => {
@@ -305,15 +308,15 @@ export const ActivitiesPage: React.FC = () => {
                     type="button"
                     aria-pressed={done}
                     onClick={() => toggleStep(idx)}
-                    className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-sm transition-colors ${
+                    className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-sm transition-all ${
                       done
-                        ? 'border-sage-dark bg-sage-soft/60 text-aubergine'
-                        : 'border-aubergine/15 bg-ivory/30 text-ink hover:bg-white'
+                        ? 'border-deep-pink/35 bg-pale-rose text-berry'
+                        : 'border-charcoal/12 bg-ivory/40 text-charcoal hover:border-deep-pink/30 hover:bg-white'
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                        done ? 'bg-aubergine text-ivory' : 'bg-lilac-soft text-aubergine'
+                        done ? 'bg-deep-pink text-white' : 'bg-blush text-berry'
                       }`}
                     >
                       {done ? '✓' : idx + 1}
@@ -324,12 +327,12 @@ export const ActivitiesPage: React.FC = () => {
               })}
             </div>
 
-            <p className="rounded-xl bg-lilac-soft/50 px-4 py-3 text-xs leading-relaxed text-ink">
-              <strong>Gentle note:</strong> {selectedActivity.gentleNote}
+            <p className="rounded-xl bg-blush/55 px-4 py-3 text-xs leading-relaxed text-charcoal border border-deep-pink/15">
+              <strong className="text-berry">Gentle note:</strong> {selectedActivity.gentleNote}
             </p>
 
             {/* Optional Note + Completion Actions */}
-            <div className="space-y-3 border-t border-aubergine/10 pt-4">
+            <div className="space-y-3 border-t border-charcoal/10 pt-4">
               <label
                 htmlFor="activity-note"
                 className="block text-xs font-medium text-ink-muted"
@@ -343,7 +346,7 @@ export const ActivitiesPage: React.FC = () => {
                 value={completionNote}
                 onChange={(e) => setCompletionNote(e.target.value)}
                 placeholder="Optional one-line note..."
-                className="w-full rounded-xl border border-aubergine/15 bg-ivory/30 px-3.5 py-2 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-charcoal/15 bg-ivory/40 px-3.5 py-2 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none"
               />
 
               {error && <StatusBanner kind="error" message={error} />}
@@ -351,7 +354,6 @@ export const ActivitiesPage: React.FC = () => {
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button
-                  variant="primary"
                   isLoading={saving}
                   onClick={() => void handleMarkCompleted(true)}
                 >
@@ -370,19 +372,19 @@ export const ActivitiesPage: React.FC = () => {
 
           {savedHistory.length > 0 && (
             <Card tone="ivory" className="space-y-3">
-              <h3 className="font-editorial text-lg font-medium text-aubergine">
+              <h3 className="font-editorial text-lg font-medium text-charcoal">
                 Recently Saved Practices
               </h3>
               <ul className="space-y-2 text-xs sm:text-sm">
                 {savedHistory.slice(0, 4).map((item) => (
                   <li
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2.5 border border-aubergine/10"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2.5 border border-charcoal/10"
                   >
                     <div>
-                      <span className="font-medium text-aubergine">{item.title}</span>
+                      <span className="font-semibold text-charcoal">{item.title}</span>
                       {item.isSample && (
-                        <span className="ml-2 rounded-full bg-lilac-soft px-2 py-0.5 text-[10px] font-semibold uppercase text-aubergine">
+                        <span className="ml-2 rounded-full bg-blush px-2 py-0.5 text-[10px] font-semibold uppercase text-berry">
                           Sample Demo
                         </span>
                       )}

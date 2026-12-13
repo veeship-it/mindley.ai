@@ -91,16 +91,16 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16 animate-fade-up">
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* Auth Form Column */}
         <div className="lg:col-span-7">
           <Card className="p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
                 Private Access
               </p>
-              <h1 className="font-editorial text-3xl font-medium text-aubergine">
+              <h1 className="font-editorial text-3xl font-medium text-charcoal">
                 {mode === 'login' && 'Welcome back to your Atlas'}
                 {mode === 'signup' && 'Create your private space'}
                 {mode === 'reset' && 'Reset your password'}
@@ -136,7 +136,7 @@ export const AuthPage: React.FC = () => {
             <div
               role="tablist"
               aria-label="Authentication mode"
-              className="grid grid-cols-3 rounded-full bg-ivory-warm p-1 text-xs font-medium"
+              className="grid grid-cols-3 rounded-full bg-pale-rose p-1 text-xs font-semibold"
             >
               {(
                 [
@@ -155,10 +155,10 @@ export const AuthPage: React.FC = () => {
                     setErrorMessage(null);
                     setSuccessMessage(null);
                   }}
-                  className={`rounded-full py-2 px-3 transition-colors ${
+                  className={`rounded-full py-2 px-3 transition-all ${
                     mode === tab.id
-                      ? 'bg-aubergine text-ivory shadow-atlas-soft'
-                      : 'text-ink-muted hover:text-aubergine'
+                      ? 'bg-deep-pink text-white shadow-atlas-soft'
+                      : 'text-ink-muted hover:text-berry'
                   }`}
                 >
                   {tab.label}
@@ -174,7 +174,7 @@ export const AuthPage: React.FC = () => {
                 <div>
                   <label
                     htmlFor="auth-display-name"
-                    className="block text-sm font-medium text-aubergine mb-1.5"
+                    className="block text-sm font-medium text-charcoal mb-1.5"
                   >
                     Preferred first name or nickname
                   </label>
@@ -186,7 +186,7 @@ export const AuthPage: React.FC = () => {
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="e.g. Maya"
                     disabled={!firebaseReady || submitting}
-                    className="w-full rounded-xl border border-aubergine/20 bg-ivory/40 px-4 py-2.5 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none disabled:opacity-60"
+                    className="w-full rounded-xl border border-charcoal/15 bg-ivory/60 px-4 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none disabled:opacity-60"
                   />
                 </div>
               )}
@@ -194,7 +194,7 @@ export const AuthPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="block text-sm font-medium text-aubergine mb-1.5"
+                  className="block text-sm font-medium text-charcoal mb-1.5"
                 >
                   Email address
                 </label>
@@ -206,7 +206,7 @@ export const AuthPage: React.FC = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   disabled={!firebaseReady || submitting}
-                  className="w-full rounded-xl border border-aubergine/20 bg-ivory/40 px-4 py-2.5 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none disabled:opacity-60"
+                  className="w-full rounded-xl border border-charcoal/15 bg-ivory/60 px-4 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none disabled:opacity-60"
                 />
               </div>
 
@@ -214,7 +214,7 @@ export const AuthPage: React.FC = () => {
                 <div>
                   <label
                     htmlFor="auth-password"
-                    className="block text-sm font-medium text-aubergine mb-1.5"
+                    className="block text-sm font-medium text-charcoal mb-1.5"
                   >
                     Password
                   </label>
@@ -226,7 +226,7 @@ export const AuthPage: React.FC = () => {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 6 characters"
                     disabled={!firebaseReady || submitting}
-                    className="w-full rounded-xl border border-aubergine/20 bg-ivory/40 px-4 py-2.5 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none disabled:opacity-60"
+                    className="w-full rounded-xl border border-charcoal/15 bg-ivory/60 px-4 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none disabled:opacity-60"
                   />
                 </div>
               )}
@@ -244,15 +244,15 @@ export const AuthPage: React.FC = () => {
               </Button>
             </form>
 
-            <p className="flex items-start gap-2 text-xs text-ink-muted pt-2 border-t border-aubergine/10">
-              <Lock className="h-4 w-4 shrink-0 text-sage-dark mt-0.5" aria-hidden="true" />
+            <p className="flex items-start gap-2 text-xs text-ink-muted pt-2 border-t border-charcoal/10">
+              <Lock className="h-4 w-4 shrink-0 text-deep-pink mt-0.5" aria-hidden="true" />
               <span>
                 By continuing, you acknowledge our{' '}
-                <Link to="/privacy" className="underline hover:text-aubergine">
+                <Link to="/privacy" className="underline hover:text-berry">
                   Privacy Commitments
                 </Link>{' '}
                 and{' '}
-                <Link to="/safety" className="underline hover:text-aubergine">
+                <Link to="/safety" className="underline hover:text-berry">
                   Safety Boundaries
                 </Link>
                 .
@@ -263,28 +263,28 @@ export const AuthPage: React.FC = () => {
 
         {/* Clearly Labelled Demo Mode Column */}
         <div className="lg:col-span-5 space-y-5">
-          <Card tone="lilac" className="p-6 sm:p-7 space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-aubergine">
-              <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+          <Card tone="blush" className="p-6 sm:p-7 space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-berry">
+              <Sparkles className="h-3.5 w-3.5 text-deep-pink" aria-hidden="true" />
               <span>Development / Demo Experience</span>
             </div>
-            <h2 className="font-editorial text-2xl font-medium text-aubergine">
+            <h2 className="font-editorial text-2xl font-medium text-charcoal">
               Explore MINDELY AI without an account
             </h2>
-            <p className="text-sm leading-relaxed text-ink">
+            <p className="text-sm leading-relaxed text-charcoal/90">
               Want to walk through the emotional check-in, Reflection Space, insights, and
               wellness activities right away? Enter our clearly labelled Local Demo Mode.
             </p>
             <ul className="space-y-2 text-xs text-ink-muted">
               <li className="flex items-start gap-2">
-                <Info className="h-4 w-4 shrink-0 text-aubergine mt-0.5" aria-hidden="true" />
+                <Info className="h-4 w-4 shrink-0 text-berry mt-0.5" aria-hidden="true" />
                 <span>
                   Demo entries are stored locally in this browser only — never claimed as real
                   cloud authentication.
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Info className="h-4 w-4 shrink-0 text-aubergine mt-0.5" aria-hidden="true" />
+                <Info className="h-4 w-4 shrink-0 text-berry mt-0.5" aria-hidden="true" />
                 <span>
                   You can optionally load clearly-badged sample history on the Insights page or
                   start completely fresh.

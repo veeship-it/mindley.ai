@@ -165,12 +165,12 @@ export const SettingsPage: React.FC = () => {
   })();
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="mx-auto max-w-4xl space-y-8 animate-fade-up">
       <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
           Settings &amp; Privacy Controls
         </p>
-        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-aubergine">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-charcoal">
           Manage your profile, AI consent, and data
         </h1>
         <p className="text-sm sm:text-base text-ink-muted">
@@ -182,13 +182,13 @@ export const SettingsPage: React.FC = () => {
       {successMessage && <StatusBanner kind="success" message={successMessage} />}
 
       {/* Account Summary */}
-      <Card tone="ivory" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <Card tone="pale-rose" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-aubergine text-ivory">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-deep-pink text-white">
             <UserCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <p className="font-semibold text-aubergine">{user?.displayName}</p>
+            <p className="font-semibold text-charcoal">{user?.displayName}</p>
             <p className="text-xs text-ink-muted">
               {user?.isDemo
                 ? 'Active Session: Local Demo Mode (browser storage only)'
@@ -205,8 +205,8 @@ export const SettingsPage: React.FC = () => {
       {/* Profile & Privacy Preferences Form */}
       <Card>
         <form onSubmit={handleSavePreferences} className="space-y-6">
-          <div className="flex items-center gap-2 text-aubergine border-b border-aubergine/10 pb-3">
-            <Shield className="h-5 w-5 text-sage-dark" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-charcoal border-b border-charcoal/10 pb-3">
+            <Shield className="h-5 w-5 text-deep-pink" aria-hidden="true" />
             <h2 className="font-editorial text-xl font-medium">
               Profile &amp; AI Reflection Preferences
             </h2>
@@ -216,7 +216,7 @@ export const SettingsPage: React.FC = () => {
             <div>
               <label
                 htmlFor="settings-display-name"
-                className="block text-sm font-medium text-aubergine mb-1.5"
+                className="block text-sm font-medium text-charcoal mb-1.5"
               >
                 Preferred name
               </label>
@@ -226,14 +226,14 @@ export const SettingsPage: React.FC = () => {
                 maxLength={60}
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full rounded-xl border border-aubergine/20 bg-ivory/30 px-3.5 py-2.5 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-charcoal/15 bg-ivory/40 px-3.5 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="settings-tone"
-                className="block text-sm font-medium text-aubergine mb-1.5"
+                className="block text-sm font-medium text-charcoal mb-1.5"
               >
                 Preferred AI reflection tone
               </label>
@@ -243,7 +243,7 @@ export const SettingsPage: React.FC = () => {
                 onChange={(e) =>
                   setPreferredTone(e.target.value as 'gentle' | 'concise' | 'structured')
                 }
-                className="w-full rounded-xl border border-aubergine/20 bg-ivory/30 px-3.5 py-2.5 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-charcoal/15 bg-ivory/40 px-3.5 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none"
               >
                 <option value="gentle">Gentle &amp; warm</option>
                 <option value="concise">Concise &amp; direct</option>
@@ -255,7 +255,7 @@ export const SettingsPage: React.FC = () => {
           <div>
             <label
               htmlFor="settings-region"
-              className="block text-sm font-medium text-aubergine mb-1.5"
+              className="block text-sm font-medium text-charcoal mb-1.5"
             >
               Support pathway preference (optional)
             </label>
@@ -263,7 +263,7 @@ export const SettingsPage: React.FC = () => {
               id="settings-region"
               value={regionHint}
               onChange={(e) => setRegionHint(e.target.value)}
-              className="w-full rounded-xl border border-aubergine/20 bg-ivory/30 px-3.5 py-2.5 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-charcoal/15 bg-ivory/40 px-3.5 py-2.5 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none"
             >
               <option value="">General / International</option>
               <option value="school-campus">Student / Campus context</option>
@@ -271,16 +271,16 @@ export const SettingsPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="space-y-3 border-t border-aubergine/10 pt-4">
+          <div className="space-y-3 border-t border-charcoal/10 pt-4">
             <label className="flex items-start gap-3 cursor-pointer text-sm">
               <input
                 type="checkbox"
                 checked={aiConsentDefault}
                 onChange={(e) => setAiConsentDefault(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-aubergine/30 text-aubergine focus:ring-terracotta"
+                className="mt-0.5 h-4 w-4 rounded border-charcoal/30 text-deep-pink focus:ring-deep-pink"
               />
               <span>
-                <strong className="block text-aubergine">
+                <strong className="block text-charcoal">
                   Pre-select AI consent checkbox in Reflection Space
                 </strong>
                 <span className="text-xs text-ink-muted">
@@ -295,10 +295,10 @@ export const SettingsPage: React.FC = () => {
                 type="checkbox"
                 checked={saveCheckInsByDefault}
                 onChange={(e) => setSaveCheckInsByDefault(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-aubergine/30 text-aubergine focus:ring-terracotta"
+                className="mt-0.5 h-4 w-4 rounded border-charcoal/30 text-deep-pink focus:ring-deep-pink"
               />
               <span>
-                <strong className="block text-aubergine">
+                <strong className="block text-charcoal">
                   Keep emotional check-ins in my personal Insights history
                 </strong>
                 <span className="text-xs text-ink-muted">
@@ -317,7 +317,7 @@ export const SettingsPage: React.FC = () => {
       {/* Data Export & Deletion Controls */}
       <Card className="space-y-6">
         <div className="space-y-1">
-          <h2 className="font-editorial text-xl font-medium text-aubergine">
+          <h2 className="font-editorial text-xl font-medium text-charcoal">
             Your Data Controls
           </h2>
           <p className="text-xs text-ink-muted">
@@ -325,9 +325,9 @@ export const SettingsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-ivory-warm p-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-pale-rose p-4 border border-deep-pink/15">
           <div>
-            <p className="text-sm font-semibold text-aubergine">Export my personal data (JSON)</p>
+            <p className="text-sm font-semibold text-charcoal">Export my personal data (JSON)</p>
             <p className="text-xs text-ink-muted">
               Includes your check-ins, journal reflections, saved activities, and preferences.
             </p>
@@ -343,10 +343,10 @@ export const SettingsPage: React.FC = () => {
           </Button>
         </div>
 
-        <div className="space-y-3 border-t border-aubergine/10 pt-4">
+        <div className="space-y-3 border-t border-charcoal/10 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-medium text-aubergine">Delete all journal reflections</p>
+              <p className="text-sm font-medium text-charcoal">Delete all journal reflections</p>
               <p className="text-xs text-ink-muted">Removes every saved entry from My Journal.</p>
             </div>
             <Button
@@ -362,7 +362,7 @@ export const SettingsPage: React.FC = () => {
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-medium text-aubergine">Delete all emotional check-ins</p>
+              <p className="text-sm font-medium text-charcoal">Delete all emotional check-ins</p>
               <p className="text-xs text-ink-muted">
                 Clears your check-in history and Insights charts.
               </p>
@@ -378,7 +378,7 @@ export const SettingsPage: React.FC = () => {
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-aubergine/10 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-charcoal/10 pt-3">
             <div>
               <p className="text-sm font-semibold text-red-800">
                 {user?.isDemo ? 'Clear & exit Demo Mode' : 'Delete my account'}

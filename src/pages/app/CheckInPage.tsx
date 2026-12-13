@@ -83,12 +83,12 @@ export const CheckInPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="mx-auto max-w-6xl space-y-8 animate-fade-up">
       <header className="space-y-2 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-deep-pink">
           Step 1 · Daily Emotional Check-in
         </p>
-        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-aubergine">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-charcoal">
           What feels present for you right now?
         </h1>
         <p className="text-sm sm:text-base text-ink-muted">
@@ -102,11 +102,10 @@ export const CheckInPage: React.FC = () => {
         <StatusBanner
           kind="success"
           title="Check-in saved to your private history"
-          message="Would you like to carry these feelings into the Reflection Space or return to your dashboard?"
+          message="Would you like to carry these feelings into the Reflection Space or stay here?"
           action={
             <Button
               size="sm"
-              variant="secondary"
               onClick={() => navigate(`/reflection?checkInId=${encodeURIComponent(savedId)}`)}
             >
               Open Reflection Space
@@ -120,10 +119,12 @@ export const CheckInPage: React.FC = () => {
           {/* Emotion Multi-Select */}
           <Card className="space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-editorial text-xl font-medium text-aubergine">
+              <h2 className="font-editorial text-xl font-medium text-charcoal">
                 1. Select what resonates (up to 5)
               </h2>
-              <span className="text-xs text-ink-muted">{selectedEmotions.length}/5 selected</span>
+              <span className="rounded-full bg-pale-rose px-2.5 py-0.5 text-xs font-semibold text-berry">
+                {selectedEmotions.length}/5 selected
+              </span>
             </div>
 
             <div className="grid gap-2.5 sm:grid-cols-3">
@@ -135,24 +136,24 @@ export const CheckInPage: React.FC = () => {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => toggleEmotion(emotion.id)}
-                    className={`group flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
+                    className={`group flex flex-col items-start rounded-xl border p-3.5 text-left transition-all duration-200 active:scale-[0.98] ${
                       isSelected
-                        ? 'border-aubergine bg-aubergine text-ivory shadow-atlas-soft'
-                        : 'border-aubergine/15 bg-ivory/40 text-ink hover:border-aubergine/40 hover:bg-white'
+                        ? 'border-deep-pink bg-deep-pink text-white shadow-pink-glow'
+                        : 'border-charcoal/12 bg-ivory/60 text-charcoal hover:border-deep-pink/40 hover:bg-pale-rose/60'
                     }`}
                   >
                     <div className="flex w-full items-center justify-between gap-2">
                       <span className="text-sm font-semibold">{emotion.label}</span>
                       <span
-                        className="h-2.5 w-2.5 rounded-full shrink-0"
+                        className="h-2.5 w-2.5 rounded-full shrink-0 transition-transform group-hover:scale-125"
                         style={{
-                          backgroundColor: isSelected ? '#C96E54' : emotion.contourColor,
+                          backgroundColor: isSelected ? '#FCE4EC' : emotion.contourColor,
                         }}
                       />
                     </div>
                     <span
                       className={`mt-1 text-[11px] leading-snug ${
-                        isSelected ? 'text-lilac/90' : 'text-ink-muted'
+                        isSelected ? 'text-blush' : 'text-ink-muted'
                       }`}
                     >
                       {emotion.description}
@@ -166,7 +167,7 @@ export const CheckInPage: React.FC = () => {
               <div className="pt-2">
                 <label
                   htmlFor="other-emotion-input"
-                  className="block text-xs font-medium text-aubergine mb-1.5"
+                  className="block text-xs font-medium text-charcoal mb-1.5"
                 >
                   Optional: put your own word on it
                 </label>
@@ -177,7 +178,7 @@ export const CheckInPage: React.FC = () => {
                   value={otherEmotion}
                   onChange={(e) => setOtherEmotion(e.target.value)}
                   placeholder="e.g. bittersweet, guarded, restless"
-                  className="w-full rounded-xl border border-aubergine/20 bg-white px-3.5 py-2 text-sm text-ink focus:border-terracotta focus:outline-none"
+                  className="w-full rounded-xl border border-charcoal/20 bg-white px-3.5 py-2 text-sm text-charcoal focus:border-deep-pink focus:outline-none"
                 />
               </div>
             )}
@@ -186,11 +187,11 @@ export const CheckInPage: React.FC = () => {
           {/* Intensity & Energy */}
           <Card className="space-y-6">
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="font-editorial text-xl font-medium text-aubergine">
+              <div className="flex items-center justify-between mb-2.5">
+                <h2 className="font-editorial text-xl font-medium text-charcoal">
                   2. How strong does it feel?
                 </h2>
-                <span className="text-xs font-semibold text-terracotta-dark">
+                <span className="text-xs font-semibold text-deep-pink">
                   {intensity}/5 · {INTENSITY_LABELS[intensity]}
                 </span>
               </div>
@@ -202,10 +203,10 @@ export const CheckInPage: React.FC = () => {
                     role="radio"
                     aria-checked={intensity === value}
                     onClick={() => setIntensity(value)}
-                    className={`rounded-xl border py-2.5 text-center text-sm font-medium transition-colors ${
+                    className={`rounded-xl border py-2.5 text-center text-sm font-semibold transition-all ${
                       intensity === value
-                        ? 'border-aubergine bg-aubergine text-ivory'
-                        : 'border-aubergine/15 bg-ivory/40 text-ink hover:bg-white'
+                        ? 'border-deep-pink bg-deep-pink text-white shadow-atlas-soft'
+                        : 'border-charcoal/15 bg-ivory/60 text-charcoal hover:border-deep-pink/35 hover:bg-pale-rose'
                     }`}
                   >
                     {value}
@@ -214,9 +215,9 @@ export const CheckInPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="border-t border-aubergine/10 pt-5">
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="font-editorial text-lg font-medium text-aubergine">
+            <div className="border-t border-charcoal/10 pt-5">
+              <div className="flex items-center justify-between mb-2.5">
+                <h2 className="font-editorial text-lg font-medium text-charcoal">
                   3. Energy level (optional)
                 </h2>
                 <div className="flex items-center gap-3">
@@ -227,7 +228,7 @@ export const CheckInPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setEnergyLevel(undefined)}
-                      className="text-xs underline text-ink-muted hover:text-aubergine"
+                      className="text-xs font-medium underline text-berry hover:text-deep-pink"
                     >
                       Clear
                     </button>
@@ -242,10 +243,10 @@ export const CheckInPage: React.FC = () => {
                     role="radio"
                     aria-checked={energyLevel === value}
                     onClick={() => setEnergyLevel(value)}
-                    className={`rounded-xl border py-2 text-center text-xs font-medium transition-colors ${
+                    className={`rounded-xl border py-2 text-center text-xs font-semibold transition-all ${
                       energyLevel === value
-                        ? 'border-sage-dark bg-sage-soft text-aubergine'
-                        : 'border-aubergine/15 bg-ivory/40 text-ink hover:bg-white'
+                        ? 'border-berry bg-blush text-berry'
+                        : 'border-charcoal/15 bg-ivory/60 text-charcoal hover:border-deep-pink/35 hover:bg-pale-rose'
                     }`}
                   >
                     {ENERGY_LABELS[value]}
@@ -258,7 +259,7 @@ export const CheckInPage: React.FC = () => {
           {/* Optional Context & Note */}
           <Card className="space-y-5">
             <div>
-              <h2 className="font-editorial text-lg font-medium text-aubergine mb-1">
+              <h2 className="font-editorial text-lg font-medium text-charcoal mb-1">
                 4. What might be shaping today? (optional)
               </h2>
               <p className="text-xs text-ink-muted mb-3">
@@ -273,10 +274,10 @@ export const CheckInPage: React.FC = () => {
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleContextTag(tag)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         active
-                          ? 'border-terracotta bg-terracotta text-white'
-                          : 'border-aubergine/15 bg-ivory/50 text-ink-muted hover:text-aubergine'
+                          ? 'border-berry bg-berry text-white'
+                          : 'border-charcoal/15 bg-ivory/60 text-ink-muted hover:border-deep-pink/40 hover:text-berry'
                       }`}
                     >
                       {active && <Check className="h-3 w-3" aria-hidden="true" />}
@@ -287,10 +288,10 @@ export const CheckInPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="border-t border-aubergine/10 pt-4">
+            <div className="border-t border-charcoal/10 pt-4">
               <label
                 htmlFor="checkin-note"
-                className="block text-sm font-medium text-aubergine mb-1.5"
+                className="block text-sm font-medium text-charcoal mb-1.5"
               >
                 5. Optional private note
               </label>
@@ -301,7 +302,7 @@ export const CheckInPage: React.FC = () => {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="A sentence or two for yourself — stored privately, never sent to AI here."
-                className="w-full rounded-xl border border-aubergine/20 bg-ivory/30 px-4 py-3 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-charcoal/15 bg-ivory/40 px-4 py-3 text-sm text-charcoal focus:border-deep-pink focus:bg-white focus:outline-none"
               />
             </div>
           </Card>
@@ -316,9 +317,9 @@ export const CheckInPage: React.FC = () => {
             caption="Your Emotional Atlas updates live as you name what feels present."
           />
 
-          <Card tone="ivory" className="space-y-4">
+          <Card tone="pale-rose" className="space-y-4">
             <div className="flex items-start gap-2.5 text-xs text-ink-muted">
-              <Info className="h-4 w-4 shrink-0 text-aubergine mt-0.5" aria-hidden="true" />
+              <Info className="h-4 w-4 shrink-0 text-deep-pink mt-0.5" aria-hidden="true" />
               <span>
                 Saving this check-in stores it only in your private{' '}
                 {user?.isDemo ? 'browser demo store' : 'Firestore workspace'}. Nothing is sent to
@@ -328,7 +329,6 @@ export const CheckInPage: React.FC = () => {
 
             <div className="flex flex-col gap-2.5">
               <Button
-                variant="secondary"
                 size="lg"
                 className="w-full"
                 isLoading={saving}

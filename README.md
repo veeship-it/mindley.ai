@@ -16,7 +16,7 @@ MINDELY AI offers a calm, human-centred alternative: a structured reflection jou
 
 MINDELY AI treats emotions as a personal landscape — terrain to notice and explore rather than labels that define a person.
 
-- **Visual Identity:** Editorial typography (`Fraunces` + `Plus Jakarta Sans`), Deep Aubergine (`#30243D`), Warm Ivory (`#F8F5F0`), Muted Terracotta (`#C96E54`), Soft Lilac (`#DCD2E8`), and Gentle Sage (`#A8B6A0`), paired with an original topographic **Emotional Atlas** SVG system that responds live to check-in selections.
+- **Visual Identity:** Editorial typography (`Fraunces` + `Plus Jakarta Sans`), Primary Deep Pink (`#C2185B`), Rich Berry (`#8E174D`), Hot Rose Accent (`#E83E8C`), Soft Blush (`#FCE4EC`), Pale Rose (`#FFF3F6`), Warm Ivory (`#FFFAF8`), Deep Charcoal (`#241A20`), and Muted Mauve (`#987D8B`), paired with an original topographic **Emotional Atlas** SVG system that responds live to check-in selections.
 - **Signature Reflection Space:** Combines emotional check-in context, a tailored writing prompt, optional follow-up reflection, **explicit opt-in consent before any data reaches Gemini**, structured JSON AI reflection (acknowledgement, reflection, possible themes, one gentle question, 1–2 practical next steps, user-authority reminder), and private journal saving.
 - **Real Data Insights & Practical Resets:** Chart.js visualisations driven exclusively by self-reported check-ins, interactive breathing/grounding/self-compassion activities, and complete user data export & deletion controls.
 
